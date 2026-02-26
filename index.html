@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reza's Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Space+Grotesk:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        accent: '#818cf8', /* Soft Indigo */
+                        dark: '#0a0a0f',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Animasi Khusus */
+        body {
+            background-color: #0a0a0f;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #818cf8;
+            border-radius: 10px;
+        }
+
+        /* Efek Transisi Halaman */
+        .fade-in {
+            animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Efek Glitch (Hacker style) saat hover nama */
+        .glitch-hover:hover {
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: #818cf8;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+
+        /* Kursor Terminal berkedip */
+        .kursor {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Latar Belakang Partikel harus di bawah konten */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-accent/30 selection:text-white min-h-screen relative">
+
+    <div id="particles-js"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-6 h-full min-h-screen flex flex-col">
+
+        <nav class="flex flex-wrap justify-center md:justify-end gap-4 md:gap-10 py-10 text-xs md:text-sm font-mono uppercase tracking-widest">
+            <a id="nav-home" onclick="bukaHalaman('home')" class="cursor-pointer text-accent transition-all group">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity text-accent mr-1">[</span>Home<span class="opacity-0 group-hover:opacity-100 transition-opacity text-accent ml-1">]</span>
+            </a>
+            <a id="nav-achievement" onclick="bukaHalaman('achievement')" class="cursor-pointer text-slate-500 hover:text-white transition-all group">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity text-accent mr-1">[</span>Projects<span class="opacity-0 group-hover:opacity-100 transition-opacity text-accent ml-1">]</span>
+            </a>
+            <a id="nav-certifications" onclick="bukaHalaman('certifications')" class="cursor-pointer text-slate-500 hover:text-white transition-all group">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity text-accent mr-1">[</span>Certifications<span class="opacity-0 group-hover:opacity-100 transition-opacity text-accent ml-1">]</span>
+            </a>
+            <a id="nav-about" onclick="bukaHalaman('about')" class="cursor-pointer text-slate-500 hover:text-white transition-all group">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity text-accent mr-1">[</span>About<span class="opacity-0 group-hover:opacity-100 transition-opacity text-accent ml-1">]</span>
+            </a>
+        </nav>
+
+        <div class="flex-grow flex items-center pb-20 mt-4 md:mt-0">
+
+            <section id="home" class="fade-in w-full block">
+
+                <h1
+                    class="text-6xl md:text-8xl font-bold tracking-tighter mb-4 text-white drop-shadow-[0_0_15px_rgba(129,140,248,0.2)]">
+                    Hi, I'm <span class="glitch-hover inline-block cursor-crosshair transition-colors">Reza.</span>
+                </h1>
+
+                <p class="text-xl text-slate-400 font-light mb-8">Informatics Engineering @ <span
+                        class="text-white font-medium">Nusa Putra University</span></p>
+
+                <div
+                    class="font-mono text-lg md:text-xl text-slate-300 flex items-center bg-dark/50 p-4 rounded-lg border border-slate-800 w-fit backdrop-blur-sm shadow-[0_0_20px_rgba(129,140,248,0.05)]">
+                    <span class="text-emerald-400 mr-3">root@reza:~$</span>
+                    <span id="typing-text" class="text-accent"></span>
+                    <span
+                        class="kursor inline-block w-2.5 h-6 bg-accent ml-1 align-middle shadow-[0_0_8px_rgba(129,140,248,0.8)]"></span>
+                </div>
+
+                <div class="mt-14 flex flex-wrap gap-5">
+                    <a href="https://www.linkedin.com/in/rezaariansah" target="_blank"
+                        class="group relative w-14 h-14 flex items-center justify-center border border-slate-700 bg-dark hover:bg-accent/10 hover:border-accent transition-all duration-300 rounded overflow-hidden">
+                        <span
+                            class="absolute inset-x-0 bottom-0 h-0.5 bg-accent transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                        <i
+                            class="fa-brands fa-linkedin text-2xl text-accent group-hover:text-white transition-colors"></i>
+                    </a>
+                    <a href="https://www.instagram.com/rezaarsh_?igsh=bHUycm5nM2RkMDY4" target="_blank"
+                        class="group relative w-14 h-14 flex items-center justify-center border border-slate-700 bg-dark hover:bg-accent/10 hover:border-accent transition-all duration-300 rounded overflow-hidden">
+                        <span
+                            class="absolute inset-x-0 bottom-0 h-0.5 bg-accent transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                        <i
+                            class="fa-brands fa-instagram text-2xl text-accent group-hover:text-white transition-colors"></i>
+                    </a>
+                </div>
+            </section>
+
+            <section id="achievement" class="fade-in w-full hidden">
+                <h2 class="text-3xl font-bold tracking-tight mb-10 text-white flex items-center">
+                    My Awards & Experience
+                    <div class="h-px bg-slate-800 flex-grow ml-6"></div>
+                </h2>
+
+                <div class="flex flex-col gap-6">
+                    <div
+                        class="p-8 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 group relative overflow-hidden">
+                        <div
+                            class="absolute top-0 left-0 w-1 h-full bg-slate-800 group-hover:bg-accent transition-colors">
+                        </div>
+                        <div class="font-mono text-accent text-sm mb-3">December 31 - January 17, 2026</div>
+                        <h3 class="text-white font-bold text-xl mb-2 group-hover:text-accent transition-colors">Robot
+                            Concept Design IDEONIC 2026 International Competition</h3>
+                        <p class="text-slate-400 text-sm mb-6">Honorable Mention 3</p>
+
+                        <button onclick="toggleDokumentasi('galeri-ideonic')"
+                            class="text-sm font-mono text-slate-300 hover:text-accent border-b border-transparent hover:border-accent transition-all pb-1">
+                            <i class="fa-solid fa-folder-open mr-2"></i>View Documentations
+                        </button>
+
+                        <div class="galeri-ideonic hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <img src="assets/ideonic/congrats.jpeg" alt="congrats"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/ideonic/gonbot.jpeg" alt="gonbot"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/ideonic/sertifReza.jpeg" alt="sertifReza"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/ideonic/sertifSsemua.jpeg" alt="sertifSemua"
+                                class="rounded border border-slate-700 w-full object-cover">
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-8 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 group relative overflow-hidden">
+                        <div
+                            class="absolute top-0 left-0 w-1 h-full bg-slate-800 group-hover:bg-accent transition-colors">
+                        </div>
+
+                        <div class="font-mono text-accent text-sm mb-3">10-30 November 2025</div>
+
+                        <h3 class="text-white font-bold text-xl mb-2 group-hover:text-accent transition-colors">
+                            Hackathon IT FAIR XIV</h3>
+
+                        <p class="text-slate-400 text-sm mb-6">Peringkat 4</p>
+
+                        <button onclick="toggleDokumentasi('galeri-itfair')"
+                            class="text-sm font-mono text-slate-300 hover:text-accent border-b border-transparent hover:border-accent transition-all pb-1">
+                            <i class="fa-solid fa-folder-open mr-2"></i>View Documentations
+                        </button>
+
+                        <div class="galeri-itfair hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <img src="assets/itfair/uiux.png" alt="uiux"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/itfair/sertif.jpg" alt="sertifikat"
+                                class="rounded border border-slate-700 w-full object-cover">
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-8 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 group relative overflow-hidden">
+                        <div
+                            class="absolute top-0 left-0 w-1 h-full bg-slate-800 group-hover:bg-accent transition-colors">
+                        </div>
+
+                        <div class="font-mono text-accent text-sm mb-3">8-29 September 2025</div>
+
+                        <h3 class="text-white font-bold text-xl mb-2 group-hover:text-accent transition-colors">Kontes Robot Terbang Indonesia 2025</h3>
+
+                        <p class="text-slate-400 text-sm mb-6">Divisi Vertical Take Off and landing.<br>
+                        Seleksi Tahap 1, Seleksi Tahap 2, Seleksi Wilayah.</p>
+
+                        <button onclick="toggleDokumentasi('galeri-krti')"
+                            class="text-sm font-mono text-slate-300 hover:text-accent border-b border-transparent hover:border-accent transition-all pb-1">
+                            <i class="fa-solid fa-folder-open mr-2"></i>View Documentations
+                        </button>
+
+                        <div class="galeri-krti hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <img src="assets/krti/satu.jpeg" alt="Dokumentasi 1"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/krti/dua.jpeg" alt="Dokumentasi 2"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/krti/tiga.JPG" alt="Dokumentasi 3"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/krti/empat.jpeg" alt="Dokumentasi 4"
+                                class="rounded border border-slate-700 w-full object-cover">
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-8 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 group relative overflow-hidden">
+                        <div
+                            class="absolute top-0 left-0 w-1 h-full bg-slate-800 group-hover:bg-accent transition-colors">
+                        </div>
+
+                        <div class="font-mono text-accent text-sm mb-3">25 Juni - 14 Juli 2025</div>
+
+                        <h3 class="text-white font-bold text-xl mb-2 group-hover:text-accent transition-colors">Comtech Hackathon</h3>
+
+                        <p class="text-slate-400 text-sm mb-6">Public Relation</p>
+
+                        <button onclick="toggleDokumentasi('galeri-comtech')"
+                            class="text-sm font-mono text-slate-300 hover:text-accent border-b border-transparent hover:border-accent transition-all pb-1">
+                            <i class="fa-solid fa-folder-open mr-2"></i>View Documentations
+                        </button>
+
+                        <div class="galeri-comtech hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <img src="assets/comtech.jpeg" alt="Dokumentasi 1"
+                                class="rounded border border-slate-700 w-full object-cover">
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-8 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 group relative overflow-hidden">
+                        <div
+                            class="absolute top-0 left-0 w-1 h-full bg-slate-800 group-hover:bg-accent transition-colors">
+                        </div>
+
+                        <div class="font-mono text-accent text-sm mb-3">4 Mei - 14 Juni 2025</div>
+
+                        <h3 class="text-white font-bold text-xl mb-2 group-hover:text-accent transition-colors">Seminar Kebencanaan VTB Milenial</h3>
+
+                        <p class="text-slate-400 text-sm mb-6">Panitia Divisi Hubungan Masyarakat</p>
+
+                        <button onclick="toggleDokumentasi('galeri-vtbmilenial')"
+                            class="text-sm font-mono text-slate-300 hover:text-accent border-b border-transparent hover:border-accent transition-all pb-1">
+                            <i class="fa-solid fa-folder-open mr-2"></i>View Documentations
+                        </button>
+
+                        <div class="galeri-vtbmilenial hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <img src="assets/vtbmilenial/wahid.jpeg" alt="Dokumentasi 1"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/vtbmilenial/isnain.jpeg" alt="Dokumentasi 2"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/vtbmilenial/panitia.png" alt="Dokumentasi 3"
+                                class="rounded border border-slate-700 w-full object-cover">
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-8 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 group relative overflow-hidden">
+                        <div
+                            class="absolute top-0 left-0 w-1 h-full bg-slate-800 group-hover:bg-accent transition-colors">
+                        </div>
+
+                        <div class="font-mono text-accent text-sm mb-3">8 Mei - 21 Juli 2025</div>
+
+                        <h3 class="text-white font-bold text-xl mb-2 group-hover:text-accent transition-colors">Rencana Tindak Lanjut Desa Binaan</h3>
+
+                        <p class="text-slate-400 text-sm mb-6">Seminar Dampak Sampah Terhadap Lingkungan dan Pemberian Tangki Sampah kepada Masyarakat Desa Cimahi</p>
+
+                        <button onclick="toggleDokumentasi('galeri-desbin')"
+                            class="text-sm font-mono text-slate-300 hover:text-accent border-b border-transparent hover:border-accent transition-all pb-1">
+                            <i class="fa-solid fa-folder-open mr-2"></i>View Documentations
+                        </button>
+
+                        <div class="galeri-desbin hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <img src="assets/desbin/one.jpeg" alt="Dokumentasi 1"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/desbin/two.jpeg" alt="Dokumentasi 2"
+                                class="rounded border border-slate-700 w-full object-cover">
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-8 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 group relative overflow-hidden">
+                        <div
+                            class="absolute top-0 left-0 w-1 h-full bg-slate-800 group-hover:bg-accent transition-colors">
+                        </div>
+
+                        <div class="font-mono text-accent text-sm mb-3">1-25 Februari 2025</div>
+
+                        <h3 class="text-white font-bold text-xl mb-2 group-hover:text-accent transition-colors">Seminar Generasi Peduli Generasi Berarti RTL VTB</h3>
+
+                        <p class="text-slate-400 text-sm mb-6">Ketua Pelaksana</p>
+
+                        <button onclick="toggleDokumentasi('galeri-rtlvtb')"
+                            class="text-sm font-mono text-slate-300 hover:text-accent border-b border-transparent hover:border-accent transition-all pb-1">
+                            <i class="fa-solid fa-folder-open mr-2"></i>View Documentations
+                        </button>
+
+                        <div class="galeri-rtlvtb hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <img src="assets/rtlvtb/sa.jpeg" alt="Dokumentasi 1"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/rtlvtb/du.jpeg" alt="Dokumentasi 2"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/rtlvtb/ti.jpeg" alt="Dokumentasi 3"
+                                class="rounded border border-slate-700 w-full object-cover">
+                            <img src="assets/rtlvtb/em.jpeg" alt="Dokumentasi 4"
+                                class="rounded border border-slate-700 w-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="certifications" class="fade-in w-full hidden">
+                <h2 class="text-3xl font-bold tracking-tight mb-10 text-white flex items-center">
+                    My Certifications
+                    <div class="h-px bg-slate-800 flex-grow ml-6"></div>
+                </h2>
+                
+                <!-- <p class="text-slate-400 mb-8 font-light">Daftar sertifikat hasil penyelesaian course yang telah saya ikuti.</p> -->
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/dicoding/dasarPython.jpg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Memulai Pemrograman dengan Python</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">Dicoding</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: 04 Maret 2025</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/dicoding/dasarMachineLearning.jpg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Belajar Machine Learning untuk Pemula</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">Dicoding</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: 20 Juni 2025</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/dicoding/dasarAI.jpg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Belajar Dasar AI</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">Dicoding</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: 05 Maret 2025</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/dicoding/dasarDataScience.jpg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Belajar Dasar Data Science</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">Dicoding</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: 15 Maret 2025</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/dicoding/dasarVisualisasiData.jpg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Belajar Dasar Visualisasi Data</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">Dicoding</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: 18 Maret 2025</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/dicoding/dasarSQL.jpg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Belajar Dasar Structured Query Language</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">Dicoding</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: 24 Maret 2025</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/dea/st.jpg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Pemanfaatan Aplikasi Chat Bagi Wirausahawan Pemula Micro Skill Digital Talent Scholarship 2025</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">Pusat Pengembangan Literasi Digital</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: 7 Mei 2025</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/dea/nd.jpg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Menguasai Pemasaran di Era Digital: Seni Social Media Marketing Micro Skill Digital Talent Scholarship 2025</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">Pusat Pengembangan Literasi Digital</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: 7 Mei 2025</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/dea/rd.jpg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Pemasaran Digital dengan Kecerdasan Buatan (AI) untuk Wirausaha Digital Entrepreneurship Academy Digital Talent Scholarship 2025</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">BPSDMP Bandung</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: 16 Mei 2025</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/unsia.jpg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Dasar Pemrograman C++ Untuk Pemula & Implementasi Board Microcontroller (Robotics)</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">Himatika UNSIA x Kelas Robot</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: 1 Mei 2025</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/cc/pronunciation.jpg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Learned Basic Pronunciation</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">Central Course</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: August 10, 2025</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/cc/spoken.jpg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Learned Basic Spoken</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">Central Course</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: August 10, 2025</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-md hover:border-accent hover:shadow-[0_0_30px_rgba(129,140,248,0.1)] transition-all duration-500 flex flex-col items-center text-center group">
+                        <img src="assets/certifications/mapres.jpeg" alt="Certificate" class="rounded-lg border border-slate-700 w-full h-40 object-cover mb-5 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <h3 class="text-white font-bold text-lg mb-2 leading-tight group-hover:text-accent transition-colors">Pemateri Pertemuan dengan Mahasiswa Berprestasi TI Akademik dan Non Akademik</h3>
+                        <p class="text-accent text-xs font-mono bg-accent/10 px-3 py-1 rounded-full mb-2">HMTI Universitas Nusa Putra</p>
+                        <p class="text-slate-500 text-xs font-mono">Issued: 30 November 2025</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="about" class="fade-in w-full hidden">
+                <h2 class="text-3xl font-bold tracking-tight mb-10 text-white flex items-center">
+                    About Me
+                    <div class="h-px bg-slate-800 flex-grow ml-6"></div>
+                </h2>
+
+                <div class="flex flex-col-reverse md:flex-row gap-8 items-start">
+
+                    <div class="flex-1 p-8 rounded-xl border border-slate-700 bg-[#0d1117] shadow-2xl backdrop-blur-md">
+                        <p id="teks-about-simpel" class="text-slate-300 text-lg leading-relaxed font-light">
+                            Hallo, my name is Reza Ariansah but you can call me Reza. I'm a student at Nusa Putra University
+                            majoring in Informatics Engineering, and I'm from Sukabumi. I love learning and building things 
+                            that are related to Machine Learning, Artificial Intelligence, and Robotics.
+                        </p>
+                    </div>
+
+                    <div class="w-48 md:w-64 flex-shrink-0 relative group mx-auto md:mx-0">
+                        <div
+                            class="absolute inset-0 border-2 border-accent translate-x-3 translate-y-3 rounded-lg group-hover:translate-x-1 group-hover:translate-y-1 transition-transform duration-300">
+                        </div>
+                        <img src="assets/me/reza.jpeg" alt="Foto Reza"
+                            class="relative z-10 w-full h-auto aspect-square object-cover rounded-lg border border-slate-700 bg-slate-900 grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div
+                            class="absolute inset-0 z-20 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px] pointer-events-none rounded-lg opacity-30">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+        // 1. Inisialisasi Latar Belakang Interaktif
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#818cf8" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3, "random": false },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#818cf8",
+                    "opacity": 0.2,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" },
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": { "distance": 200, "line_linked": { "opacity": 0.6 } },
+                    "push": { "particles_nb": 4 }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // 2. Logika Pindah Halaman TERBARU (Update array tambah 'certifications')
+        function bukaHalaman(idHalaman) {
+            const pages = ['home', 'achievement', 'certifications', 'about'];
+            pages.forEach(page => {
+                document.getElementById(page).classList.add('hidden');
+                document.getElementById(page).classList.remove('block');
+
+                const navItem = document.getElementById('nav-' + page);
+                if(navItem) {
+                    navItem.classList.remove('text-accent');
+                    navItem.classList.add('text-slate-500');
+                    navItem.querySelectorAll('span').forEach(span => {
+                        span.classList.remove('opacity-100');
+                        span.classList.add('opacity-0');
+                    });
+                }
+            });
+
+            const activeSection = document.getElementById(idHalaman);
+            activeSection.classList.remove('hidden');
+            activeSection.classList.add('block');
+
+            activeSection.style.animation = 'none';
+            activeSection.offsetHeight;
+            activeSection.style.animation = null;
+
+            const activeNav = document.getElementById('nav-' + idHalaman);
+            if(activeNav) {
+                activeNav.classList.remove('text-slate-500');
+                activeNav.classList.add('text-accent');
+                activeNav.querySelectorAll('span').forEach(span => {
+                    span.classList.remove('opacity-0');
+                    span.classList.add('opacity-100');
+                });
+            }
+        }
+
+        document.getElementById('nav-home').querySelectorAll('span').forEach(span => {
+            span.classList.remove('opacity-0');
+            span.classList.add('opacity-100');
+        });
+
+        // 3. Logika Baru: Toggle Dokumentasi (Menampilkan Galeri)
+        function toggleDokumentasi(namaClass) {
+            const galeris = document.querySelectorAll('.' + namaClass);
+            galeris.forEach(galeri => {
+                if (galeri.classList.contains('hidden')) {
+                    galeri.classList.remove('hidden');
+                } else {
+                    galeri.classList.add('hidden');
+                }
+            });
+        }
+
+        // 4. Efek Command Prompt Typing
+        const texts = [
+            "Awardee Beasiswa 1000 Anak Negeri Nusa Putra University",
+            "I'm Interested in AI & Robotics",
+            "I like learning new things",
+            "I love cats"
+        ];
+        let count = 0; let index = 0; let currentText = ""; let letter = ""; let isDeleting = false;
+
+        function type() {
+            if (count === texts.length) { count = 0; }
+            currentText = texts[count];
+            if (isDeleting) { letter = currentText.slice(0, --index); }
+            else { letter = currentText.slice(0, ++index); }
+            document.getElementById('typing-text').textContent = letter;
+
+            let typeSpeed = isDeleting ? 20 : 50;
+            if (!isDeleting && letter.length === currentText.length) {
+                typeSpeed = 2000; isDeleting = true;
+            } else if (isDeleting && letter.length === 0) {
+                isDeleting = false; count++; typeSpeed = 500;
+            }
+            setTimeout(type, typeSpeed);
+        }
+        type();
+    </script>
+
+</body>
+
+</html>
